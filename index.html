@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Get your CV roasted or professionally reviewed, with fixes and a score out of 100.">
+  <title>HireOrFire — CV Roast & Review</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="logo">Hire<span>Or</span>Fire</div>
+    <a href="#inputCard" class="ghost">Check my CV</a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Will your CV get you <span class="mark hire">hired</span> or <span class="mark fire">fired</span>?</h1>
+      <p>Get an honest verdict, a score out of 100 and a clear fix for every weak spot.</p>
+      <ul class="pills">
+        <li>Roast or professional</li>
+        <li>Job ad matching</li>
+        <li>CV builder</li>
+      </ul>
+    </section>
+
+    <section class="card workspace" id="inputCard">
+      <div class="col">
+        <h2>Your CV</h2>
+        <label id="dropzone" class="dropzone">
+          <input id="file" type="file" accept=".pdf,.docx,.txt">
+          <strong>Drop a PDF, DOCX or TXT file</strong>
+          <span id="fileName">or click to browse</span>
+        </label>
+        <textarea id="cvText" rows="11" maxlength="15000" placeholder="Or paste your CV text here..." aria-label="CV text"></textarea>
+        <div class="meta">
+          <span id="charCount">0</span>
+          <button id="sampleBtn" class="link" type="button">Try a sample CV</button>
+        </div>
+      </div>
+
+      <div class="col">
+        <h2>The job <small>optional</small></h2>
+        <input id="jobTitle" type="text" maxlength="100" placeholder="Job title, e.g. Junior Web Developer" aria-label="Job title">
+        <textarea id="jobAd" rows="6" maxlength="4000" placeholder="Paste the job ad to see how well you match" aria-label="Job ad"></textarea>
+        <fieldset class="modes">
+          <legend>Review style</legend>
+          <label><input type="radio" name="mode" value="roast" checked><span><b>🔥 Roast</b><small>Funny and brutal</small></span></label>
+          <label><input type="radio" name="mode" value="pro"><span><b>💼 Professional</b><small>Calm and direct</small></span></label>
+        </fieldset>
+        <button id="analyzeBtn" class="primary" type="button">Give me the verdict</button>
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section id="results" hidden>
+      <div class="card summary">
+        <div class="ring" id="ring"><div><b id="score">0</b><small>out of 100</small></div></div>
+        <div>
+          <div id="verdict" class="verdict"></div>
+          <p id="headline"></p>
+        </div>
+      </div>
+      <div class="card" id="matchCard" hidden>
+        <h2>Job match: <span id="matchScore"></span>%</h2>
+        <p>Found in your CV</p><div id="matched" class="chips good"></div>
+        <p>Missing</p><div id="missing" class="chips bad"></div>
+      </div>
+      <div class="grid">
+        <div class="card"><h2>Score breakdown</h2><div id="categories"></div></div>
+        <div>
+          <div class="card"><h2>What works</h2><ul id="strengths"></ul></div>
+          <div class="card"><h2>Do this next</h2><ol id="nextSteps"></ol></div>
+        </div>
+      </div>
+      <div class="card"><h2>Weak spots and fixes</h2><div id="issues"></div></div>
+      <div class="actions">
+        <button id="buildBtn" class="primary" type="button">Build a better CV</button>
+        <button id="shareBtn" class="ghost" type="button">Share score card</button>
+        <button id="copyBtn" class="ghost" type="button">Copy report</button>
+        <button id="printBtn" class="ghost" type="button">Print / Save PDF</button>
+      </div>
+      <p id="status2" class="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="card" id="builder" hidden>
+      <h2>Your new CV</h2>
+      <p class="hint">Check every detail and fill the [ ] gaps before you send it.</p>
+      <textarea id="newCv" rows="20" aria-label="New CV"></textarea>
+      <div class="actions">
+        <button id="downloadBtn" class="ghost" type="button">Download .txt</button>
+        <button id="printCvBtn" class="ghost" type="button">Print / Save PDF</button>
+      </div>
+    </section>
+
+    <section class="card" id="historyCard" hidden>
+      <h2>Your past scores</h2>
+      <ul id="history"></ul>
+      <button id="clearBtn" class="link" type="button">Clear history</button>
+    </section>
+  </main>
+
+  <pre id="printArea"></pre>
+  <footer>Your CV text is sent to Groq AI for analysis. This site does not save your CV. AI scores are a guide, not a hiring decision.</footer>
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <script src="script.js"></script>
+</body>
+</html>
